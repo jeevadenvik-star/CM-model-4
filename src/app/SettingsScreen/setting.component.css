@@ -1,0 +1,452 @@
+/* Settings screen: 1024 x 600 kiosk, minimal iOS style */
+
+:host {
+    display: block;
+}
+
+.settings-page {
+    --bg: #f2f2f7;
+    --card: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6c6c70;
+    --line: #ececf0;
+
+    box-sizing: border-box;
+    height: 536px;
+    /* 600px screen minus the 64px app header */
+    padding: 4px 20px 14px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.settings-page button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 0;
+    outline-offset: 2px;
+}
+
+.settings-page button:disabled {
+    cursor: default;
+}
+
+.settings-page h2 {
+    margin: 0;
+    padding: 0;
+    background: none;
+    text-shadow: none;
+}
+
+/* ================= Left menu ================= */
+
+.settings-page .settings-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 8px;
+}
+
+.settings-page .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    border-radius: 16px;
+    background: transparent;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.settings-page .nav-item svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.settings-page .nav-item:hover:not(.active) {
+    background: #e8e8ed;
+}
+
+.settings-page .nav-item.active {
+    background: var(--text);
+    color: #ffffff;
+}
+
+/* ================= Right side ================= */
+
+.settings-page .settings-main {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+/* ---------- Sub section tabs (segmented control) ---------- */
+
+.settings-page .tabs {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 14px;
+    background: #e3e3e8;
+}
+
+.settings-page .tab {
+    flex: 1 1 0;
+    min-height: 40px;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.settings-page .tab.active {
+    background: var(--card);
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* ---------- Content panel ---------- */
+
+.settings-page .panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: 16px 22px;
+    border-radius: 22px;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.settings-page .panel-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+/* ---------- Rows ---------- */
+
+.settings-page .rows {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior: contain;
+}
+
+.settings-page .rows::-webkit-scrollbar {
+    display: none;
+}
+
+.settings-page .row {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 58px;
+    padding: 0;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.settings-page .row-tall {
+    min-height: 76px;
+}
+
+/* thin divider between rows (drawn as a line, not a border) */
+
+.settings-page .row+.row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+}
+
+.settings-page .row-label {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.settings-page .row-label small {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+/* ---------- Stepper: minus | value | plus ---------- */
+
+.settings-page .stepper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.settings-page .step {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #f2f2f7;
+    color: var(--text);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.settings-page .step:active:not(:disabled) {
+    background: #d1d1d6;
+    transform: scale(0.94);
+}
+
+.settings-page .step:disabled {
+    opacity: 0.35;
+}
+
+.settings-page .step-value {
+    min-width: 84px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.settings-page .step-value small {
+    margin-left: 3px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+/* min / max pair on one row */
+
+.settings-page .pair {
+    display: flex;
+    gap: 26px;
+}
+
+.settings-page .mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.settings-page .mini-caption {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.settings-page .stepper.compact {
+    gap: 8px;
+}
+
+.settings-page .stepper.compact .step-value {
+    min-width: 62px;
+}
+
+/* ---------- Beverage count + Info values ---------- */
+
+.settings-page .count-value {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.settings-page .info-value {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Advertisement form ---------- */
+
+.settings-page .field-input {
+    box-sizing: border-box;
+    width: 62%;
+    height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    outline: none;
+    background: #f2f2f7;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 17px;
+}
+
+.settings-page .field-input:focus {
+    background: #e8e8ed;
+}
+
+/* ---------- Payment choice rows ---------- */
+
+.settings-page .choice {
+    cursor: pointer;
+}
+
+.settings-page .choice.selected .row-label {
+    font-weight: 700;
+}
+
+.settings-page .check {
+    width: 22px;
+    height: 22px;
+    color: #1e7b34;
+}
+
+/* ---------- Action buttons at the bottom of a panel ---------- */
+
+.settings-page .panel-actions {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 8px;
+}
+
+.settings-page .btn {
+    min-height: 46px;
+    padding: 0 26px;
+    border-radius: 23px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.settings-page .btn-dark {
+    background: var(--text);
+    color: #ffffff;
+}
+
+.settings-page .btn-dark:active {
+    background: #3a3a3c;
+}
+
+.settings-page .btn-light {
+    background: #f2f2f7;
+    color: var(--text);
+}
+
+.settings-page .btn-danger {
+    background: #c4261d;
+    color: #ffffff;
+}
+
+.settings-page .confirm-text {
+    margin-right: 6px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.settings-page .saved-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e7b34;
+}
+
+.settings-page .saved-text svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ================= Safety: no borders / shadows from global styles ================= */
+
+.settings-page div {
+    border-style: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+/* =========================================================
+   NEW: RESET AND SAVE BUTTON STYLING
+   Existing design, colors and layout preserved
+========================================================= */
+
+/* Keep action buttons at the bottom-right of the panel */
+
+.settings-page .panel-actions {
+    margin-top: auto;
+    flex-wrap: wrap;
+}
+
+/* Maintain consistent button dimensions */
+
+.settings-page .panel-actions .btn {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Equal minimum width for Reset, Save and Update buttons */
+
+.settings-page .panel-actions .btn-dark {
+    min-width: 112px;
+}
+
+/* Prevent long status messages from overlapping buttons */
+
+.settings-page .panel-actions .confirm-text {
+    min-width: 0;
+    flex: 0 1 auto;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+}
+
+/* Keep advertisement confirmation text properly aligned */
+
+.settings-page .panel-actions .saved-text {
+    flex-shrink: 0;
+}
+
+/* Disabled button appearance */
+
+.settings-page .panel-actions .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* =========================================================
+   END OF NEW STYLING
+========================================================= */

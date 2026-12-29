@@ -1,0 +1,364 @@
+:host {
+    display: block;
+}
+
+.home-screen {
+    --bg: #f2f2f7;
+    --card: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6c6c70;
+    --brown: #3b2416;
+    --temp-icon: 36px; 
+
+    box-sizing: border-box;
+    height: 536px;
+    padding: 4px 20px 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.home-screen h2 {
+    margin: 0;
+    padding: 0;
+    background: none;
+    text-shadow: none;
+}
+
+.home-screen .home-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.home-screen .gif-card {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    margin-top: 80px;
+    margin-right: 45px;
+    min-height: 0;
+    background: transparent !important;
+}
+
+.home-screen .gif-media {
+    position: absolute;
+    inset: calc(50% - 18px) auto auto 50%;
+    box-sizing: border-box;
+    width: 250px;
+    height: 250px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    display: block;
+}
+
+.home-screen .advertisement {
+    grid-column: 1;
+    grid-row: 2;
+    box-sizing: border-box;
+    min-height: 0;
+    margin-right: 45px;
+    padding: 22px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    text-align: center;
+    background: transparent !important;
+    color: var(--text) !important;
+}
+
+.home-screen .ad-label {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f3ebe3;
+    color: #7a5232;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.home-screen .ad-name {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--text);
+}
+
+.home-screen .ad-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-screen .ad-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    box-sizing: border-box;
+    padding: 0 28px;
+    border-radius: 26px;
+    background: var(--brown);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+}
+
+.home-screen .ad-phone svg {
+    width: 22px;
+    height: 22px;
+    color: #f6efe4;
+}
+
+.home-screen .ad-address {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    color: var(--muted);
+}
+
+.home-screen .ad-address svg {
+    width: 20px;
+    height: 20px;
+    color: #7a5232;
+    flex-shrink: 0;
+}
+
+/* ================= Alert (only shown when there is an alert) ================= */
+
+.home-screen .home-side {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.home-screen .info-card {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: var(--card) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.home-screen .info-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-screen .info-head h2 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+.home-screen .info-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.home-screen .info-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.home-screen .alert-icon {
+    background: #fff0db;
+    color: #b35f00;
+}
+
+.home-screen .notification-space {
+    display: flex;
+    align-items: center;
+}
+
+.home-screen .notification {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.home-screen .cleaning-notice {
+    background: #e8f1ff;
+    color: #0a62d6;
+}
+
+.home-screen .notification-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* ================= Temperatures (bottom right) ================= */
+
+.home-screen .temperature-grid {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+    justify-self: end;
+    width: 560px;
+    margin-right: 25px;
+    margin-bottom: 35px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 12px 10px;
+    min-width: 0;
+}
+
+/* Coffee strength box (full width, on top) */
+.home-screen .strength-card {
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    height: 55px;
+    padding: 0 16px;
+    border-radius: 18px;
+    background: var(--card) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* the strength icon rules only matter if the icon is still in your HTML */
+.home-screen .strength-card-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-screen .strength-card-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #f3ebe3;
+    color: #7a5232;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-screen .strength-card-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.home-screen .strength-card-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.home-screen .strength-card-value {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--brown);
+}
+
+/* Temperature cards: one row = icon | label | value */
+.home-screen .temperature-card {
+    box-sizing: border-box;
+    height: 92px;
+    padding: 0 16px;
+    border-radius: 18px;
+    background: var(--card) !important;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+}
+
+/* lets icon, label and value sit side by side in the card row */
+.home-screen .temperature-top,
+.home-screen .temperature-bottom {
+    display: contents;
+}
+
+/* your own icon images: no tinted square behind them */
+.home-screen .temperature-icon {
+    width: var(--temp-icon);
+    height: var(--temp-icon);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+.home-screen .temperature-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.home-screen .temperature-label {
+    flex: 1 1 auto;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.home-screen .temperature-value {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+
+/* small caption lines such as "Milk temperature" are not shown */
+.home-screen .temperature-footer {
+    display: none;
+}
+
+/* ================= Safety: no borders / shadows from global styles ================= */
+
+.home-screen div {
+    border-style: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+.home-screen .home-body,
+.home-screen .home-side,
+.home-screen .temperature-grid {
+    background: transparent !important;
+}

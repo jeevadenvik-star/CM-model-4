@@ -1,0 +1,409 @@
+<div class="settings-page">
+
+    <!-- LEFT MENU -->
+    <div class="settings-nav">
+
+        <button class="nav-item" type="button" [class.active]="section() === 'count'" (click)="selectSection('count')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 20V10M12 20V4M19 20v-7" />
+            </svg>
+            <span>Beverage count</span>
+        </button>
+
+        <button class="nav-item" type="button" [class.active]="section() === 'beverage'"
+            (click)="selectSection('beverage')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z" />
+                <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" />
+            </svg>
+            <span>Beverage settings</span>
+        </button>
+
+        <button class="nav-item" type="button" [class.active]="section() === 'factory'"
+            (click)="selectSection('factory')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+                <circle cx="16" cy="7" r="2" />
+                <circle cx="8" cy="17" r="2" />
+            </svg>
+            <span>Factory settings</span>
+        </button>
+
+        <button class="nav-item" type="button" [class.active]="section() === 'ads'" (click)="selectSection('ads')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" />
+                <path d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
+            </svg>
+            <span>Advertisement settings</span>
+        </button>
+
+        <button class="nav-item" type="button" [class.active]="section() === 'payment'"
+            (click)="selectSection('payment')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="6" width="18" height="12" rx="2" />
+                <path d="M3 10h18M7 15h3" />
+            </svg>
+            <span>Payment settings</span>
+        </button>
+
+        <button class="nav-item" type="button" [class.active]="section() === 'info'" (click)="selectSection('info')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5M12 7.5h.01" />
+            </svg>
+            <span>System Info</span>
+        </button>
+
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="settings-main">
+
+        <!-- Sub section tabs (the clicked one is highlighted) -->
+        @if (tabs(); as t) {
+        <div class="tabs" role="tablist">
+            @for (x of t; track x.id) {
+            <button class="tab" type="button" role="tab" [class.active]="tab() === x.id"
+                [attr.aria-selected]="tab() === x.id" (click)="selectTab(x.id)">
+                {{ x.label }}
+            </button>
+            }
+        </div>
+        }
+
+        <div class="panel">
+
+            <h2 class="panel-title">{{ title() }}</h2>
+
+            @if (stepKeys(); as keys) {
+
+            <!-- Beverage settings, Set time, Price update -->
+            <div class="rows">
+                @for (key of keys; track key) {
+                <div class="row">
+
+                    <span class="row-label">{{ get(key).label }}</span>
+
+                    <div class="stepper">
+
+                        <button class="step" type="button" aria-label="Decrease"
+                            [disabled]="get(key).value <= get(key).min" (click)="bump(key, -1)">
+                            &minus;
+                        </button>
+
+                        <span class="step-value">
+                            {{ get(key).prefix }}{{ get(key).value }}<small>{{ get(key).unit }}</small>
+                        </span>
+
+                        <button class="step" type="button" aria-label="Increase"
+                            [disabled]="get(key).value >= get(key).max" (click)="bump(key, 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+                }
+            </div>
+
+            } @else if (section() === 'count') {
+
+            <!-- Beverage count -->
+            <div class="rows">
+                @for (b of beverages; track b.id) {
+
+                <div class="row">
+
+                    <span class="row-label">{{ b.label }}</span>
+
+                    <span class="count-value">{{ counts()[b.id] }}</span>
+
+                </div>
+
+                }
+            </div>
+
+            <!-- Existing Reset Count Button -->
+            <div class="panel-actions">
+
+                @if (confirmReset()) {
+
+                <span class="confirm-text">
+                    Reset all counts to zero?
+                </span>
+
+                <button class="btn btn-light" type="button" (click)="confirmReset.set(false)">
+                    Cancel
+                </button>
+
+                <button class="btn btn-danger" type="button" (click)="resetCounts()">
+                    Reset
+                </button>
+
+                } @else {
+
+                <button class="btn btn-dark" type="button" (click)="confirmReset.set(true)">
+                    Reset count
+                </button>
+
+                }
+
+            </div>
+
+            } @else if (section() === 'factory') {
+
+            <!-- Set temperature: min and max for each -->
+            <div class="rows">
+
+                @for (g of tempGroups; track g.id) {
+
+                <div class="row row-tall">
+
+                    <span class="row-label">{{ g.label }}</span>
+
+                    <div class="pair">
+
+                        <div class="mini">
+
+                            <span class="mini-caption">Min</span>
+
+                            <div class="stepper compact">
+
+                                <button class="step" type="button" aria-label="Decrease minimum"
+                                    [disabled]="get(g.id + '_min').value <= get(g.id + '_min').min"
+                                    (click)="bump(g.id + '_min', -1)">
+                                    &minus;
+                                </button>
+
+                                <span class="step-value">
+                                    {{ get(g.id + '_min').value }}<small>{{ get(g.id + '_min').unit }}</small>
+                                </span>
+
+                                <button class="step" type="button" aria-label="Increase minimum"
+                                    [disabled]="get(g.id + '_min').value >= get(g.id + '_min').max"
+                                    (click)="bump(g.id + '_min', 1)">
+                                    +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mini">
+
+                            <span class="mini-caption">Max</span>
+
+                            <div class="stepper compact">
+
+                                <button class="step" type="button" aria-label="Decrease maximum"
+                                    [disabled]="get(g.id + '_max').value <= get(g.id + '_max').min"
+                                    (click)="bump(g.id + '_max', -1)">
+                                    &minus;
+                                </button>
+
+                                <span class="step-value">
+                                    {{ get(g.id + '_max').value }}<small>{{ get(g.id + '_max').unit }}</small>
+                                </span>
+
+                                <button class="step" type="button" aria-label="Increase maximum"
+                                    [disabled]="get(g.id + '_max').value >= get(g.id + '_max').max"
+                                    (click)="bump(g.id + '_max', 1)">
+                                    +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                }
+
+            </div>
+
+            } @else if (section() === 'ads') {
+
+            <!-- Advertisement settings -->
+            <div class="rows">
+
+                <label class="row">
+
+                    <span class="row-label">Name</span>
+
+                    <input class="field-input" type="text" autocomplete="off" [value]="adName()"
+                        (input)="setText(adName, $event)" />
+
+                </label>
+
+                <label class="row">
+
+                    <span class="row-label">Phone</span>
+
+                    <input class="field-input" type="tel" autocomplete="off" [value]="adPhone()"
+                        (input)="setText(adPhone, $event)" />
+
+                </label>
+
+                <label class="row">
+
+                    <span class="row-label">
+                        Address <small>(optional)</small>
+                    </span>
+
+                    <input class="field-input" type="text" autocomplete="off" [value]="adAddress()"
+                        (input)="setText(adAddress, $event)" />
+
+                </label>
+
+            </div>
+
+            <div class="panel-actions">
+
+                @if (adUpdated()) {
+
+                <span class="saved-text">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+
+                    </svg>
+
+                    Updated
+
+                </span>
+
+                }
+
+                <!-- NEW: Advertisement action message -->
+                @if (actionMessage()) {
+
+                <span class="confirm-text" role="status">
+                    {{ actionMessage() }}
+                </span>
+
+                }
+
+                <!-- NEW: Advertisement Save Button -->
+                <button class="btn btn-dark" type="button" (click)="saveCurrent()">
+                    Save
+                </button>
+
+                <!-- Existing Update Button -->
+                <button class="btn btn-dark" type="button" (click)="updateAd()">
+                    Update
+                </button>
+
+            </div>
+
+            } @else if (section() === 'payment') {
+
+            <!-- Dispense mode -->
+            <div class="rows">
+
+                <button class="row choice" type="button" [class.selected]="payMode() === 'cash'"
+                    (click)="payMode.set('cash'); actionMessage.set('')">
+
+                    <span class="row-label">Cash</span>
+
+                    @if (payMode() === 'cash') {
+
+                    <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+
+                    </svg>
+
+                    }
+
+                </button>
+
+                <button class="row choice" type="button" [class.selected]="payMode() === 'upi'"
+                    (click)="payMode.set('upi'); actionMessage.set('')">
+
+                    <span class="row-label">UPI</span>
+
+                    @if (payMode() === 'upi') {
+
+                    <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+
+                    </svg>
+
+                    }
+
+                </button>
+
+            </div>
+
+            } @else if (section() === 'info') {
+
+            <!-- Info -->
+            <div class="rows">
+
+                @for (i of info(); track i.label) {
+
+                <div class="row">
+
+                    <span class="row-label">{{ i.label }}</span>
+
+                    <span class="info-value">{{ i.value }}</span>
+
+                </div>
+
+                }
+
+            </div>
+
+            }
+
+            <!-- ==========================================
+                 NEW: COMMON RESET AND SAVE BUTTONS
+                 Beverage Settings
+                 Factory Settings
+                 Payment Settings
+            =========================================== -->
+
+            @if (showActions() && section() !== 'ads') {
+
+            <div class="panel-actions">
+
+                <!-- Action Status Message -->
+                @if (actionMessage()) {
+
+                <span class="confirm-text" role="status">
+                    {{ actionMessage() }}
+                </span>
+
+                }
+
+                <!-- Save Button -->
+                <button class="btn btn-dark" type="button" (click)="saveCurrent()">
+
+                    Save
+
+                </button>
+
+            </div>
+
+            }
+
+            <!-- END OF NEW BUTTONS -->
+
+        </div>
+
+    </div>
+
+</div>

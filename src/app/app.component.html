@@ -1,0 +1,69 @@
+<div class="app-shell">
+    <div class="app-header">
+
+        <div class="header-left">
+            <h1 class="app-title">Gemini Coffee Maker</h1>
+        </div>
+
+        <div class="header-center">
+            <div class="clock">{{ timeText() }}</div>
+            <div class="date">{{ dateText() }}</div>
+        </div>
+
+        <div class="header-right">
+            @if (onWifiScreen() || onSettingsScreen()) {
+            <button class="header-button back-button" type="button" (click)="goBack()">
+                <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 5l-7 7 7 7" />
+                </svg>
+                <span>Back</span>
+            </button>}
+            @if (!onWifiScreen()) {
+            <button class="wifi-button" type="button" [class.wifi-good]="wifiLevel() === 'good'"
+                [class.wifi-medium]="wifiLevel() === 'medium'" [class.wifi-low]="wifiLevel() === 'low'"
+                [class.wifi-unknown]="wifiLevel() === 'unknown'" [attr.aria-label]="wifiLabel()"
+                [attr.title]="wifiLabel()" (click)="openWifi()">
+
+                <svg class="wifi-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path class="wifi-arc" [class.on]="wifiBars() >= 3" d="M2 8.5C7.5 3.5 16.5 3.5 22 8.5"
+                        stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                    <path class="wifi-arc" [class.on]="wifiBars() >= 2" d="M5.5 12C9 8.8 15 8.8 18.5 12"
+                        stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                    <path class="wifi-arc" [class.on]="wifiBars() >= 1" d="M9 15.5C10.7 14 13.3 14 15 15.5"
+                        stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                    <circle class="wifi-arc" [class.on]="wifiBars() >= 1" cx="12" cy="19" r="1.5"
+                        fill="currentColor" />
+
+                    @if (wifiLevel() === 'unknown') {
+                    <path class="wifi-slash" d="M4 3.5L20 20.5" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" />
+                    }
+                </svg>
+            </button>}
+            @if (!onPassScreen() && !onSettingsScreen()) {
+                <button class="header-button settings-button" type="button" (click)="openSettings()">
+                    <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+                    </svg>
+                    <span>Settings</span>
+                </button>
+
+                <button class="maintenance-button" type="button" (click)="openMaintenance()">
+                    <svg class="maintenance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.4-.6-.6-2.4z" />
+                    </svg>
+                    <span>Maintenance</span>
+                </button>}
+        </div>
+    </div>
+
+    <div class="app-content" role="main">
+        <router-outlet />
+    </div>
+</div>

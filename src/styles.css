@@ -1,0 +1,14 @@
+html { background: #f2f2f7; }
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    width: 1024px;
+    height: 600px;
+}

@@ -1,0 +1,129 @@
+<div class="home-screen">
+
+    <div class="home-body">
+
+        <div class="gif-card">
+            <img class="gif-media" src="/hot-coffee.gif" alt="Hot coffee"
+                (error)="$any($event.target).style.display = 'none'" />
+        </div>
+
+        <!-- ALERT MESSAGES (only shown when there is an alert) -->
+        <div class="home-side">
+            @if (store.machine()?.cleaning) {
+            <div class="info-card alert-card">
+                <div class="info-head">
+                    <span class="info-icon alert-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z" />
+                            <path d="M10 20a2 2 0 0 0 4 0" />
+                        </svg>
+                    </span>
+                    <h2>Alert messages</h2>
+                </div>
+
+                <div class="notification-space">
+                    <div class="notification cleaning-notice">
+                        <span class="notification-dot"></span>
+                        Cleaning cycle in progress
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+        <div class="temperature-grid">
+            <div class="strength-card">
+                <div class="strength-card-left">
+                    <span class="strength-card-title">Coffee strength</span>
+                </div>
+                <span class="strength-card-value">{{ decoctionStrength }}</span>
+            </div>
+            <div class="temperature-card milk-card">
+                <div class="temperature-top">
+                    <span class="temperature-icon">
+                        <img src="icons/milk-icon-2.png" alt="" />
+                    </span>
+                    <span class="temperature-label">Milk</span>
+                </div>
+
+                <div class="temperature-bottom">
+                    <div class="temperature-value">{{ temperature(temps().milk) }}</div>
+                    <div class="temperature-footer">Milk temperature</div>
+                </div>
+            </div>
+
+            <!-- HOT WATER -->
+            <div class="temperature-card water-card">
+                <div class="temperature-top">
+                    <span class="temperature-icon">
+                        <img src="icons/hotwater-icon.png" alt="" />
+                    </span>
+                    <span class="temperature-label">Water</span>
+                </div>
+
+                <div class="temperature-bottom">
+                    <div class="temperature-value">{{ temperature(temps().hot_water) }}</div>
+                    <div class="temperature-footer">Water temperature</div>
+                </div>
+            </div>
+
+            <!-- COFFEE (DECOCTION) -->
+            <div class="temperature-card decoction-card">
+                <div class="temperature-top">
+                    <span class="temperature-icon">
+                        <img src="icons/coffee-icon.png" alt="" />
+                    </span>
+                    <span class="temperature-label">Coffee</span>
+                </div>
+
+                <div class="temperature-bottom">
+                    <div class="temperature-value">{{ temperature(temps().gemini) }}</div>
+                    <div class="temperature-footer">Coffee temperature</div>
+                </div>
+            </div>
+
+            <!-- WARMER -->
+            <div class="temperature-card warmth-card">
+                <div class="temperature-top">
+                    <span class="temperature-icon">
+                        <img src="icons/warmer-icon.png" alt="" />
+                    </span>
+                    <span class="temperature-label">Warmer</span>
+                </div>
+
+                <div class="temperature-bottom">
+                    <div class="temperature-value">{{ temperature(temps().warmer) }}</div>
+                    <div class="temperature-footer">Warmer temperature</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AD SPACE -->
+        <div class="advertisement">
+            <span class="ad-label">advertisement</span>
+            <h2 class="ad-name">Brew &amp; Bean Café</h2>
+
+            <div class="ad-details">
+                <div class="ad-phone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                    </svg>
+                    <span>+91 98765 43210</span>
+                </div>
+
+                <div class="ad-address">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                    </svg>
+                    <span>12, Anna Salai, Chennai-600002</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

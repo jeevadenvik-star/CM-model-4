@@ -1,0 +1,29 @@
+<div class="pass-page">
+    <div class="pass-box">
+
+        <h1 class="pass-title">Enter Password</h1>
+
+        <div class="dots" [class.shake]="shaking()" [class.error]="hasError()">
+            @for (slot of slots; track $index) {
+            <span class="dot" [class.filled]="$index < pin().length"></span>
+            }
+        </div>
+
+        <div class="keypad">
+            @for (k of keys; track k) {
+            <button class="key" type="button" [disabled]="checking()" (click)="press(k)">{{ k }}</button>
+            }
+
+            <button class="key key-text" type="button" (click)="cancel()">Cancel</button>
+            <button class="key" type="button" [disabled]="checking()" (click)="press('0')">0</button>
+            <button class="key key-icon" type="button" aria-label="Delete" [disabled]="checking()"
+                (click)="backspace()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z" />
+                    <path d="M16 9.5l-5 5M11 9.5l5 5" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>

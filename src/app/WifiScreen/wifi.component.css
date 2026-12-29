@@ -1,0 +1,485 @@
+/* Wi-Fi screen: 1024 x 600 kiosk, minimal iOS style */
+
+:host {
+    display: block;
+}
+
+.wifi-page {
+    --bg: #f2f2f7;
+    --card: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6c6c70;
+    --line: #ececf0;
+    --brown: #3b2416;
+
+    position: relative;
+    box-sizing: border-box;
+    height: 536px; /* 600px screen minus the 64px app header */
+    padding: 4px 20px 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wifi-page button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 0;
+    outline-offset: 2px;
+}
+
+.wifi-page button:disabled {
+    cursor: default;
+}
+
+.wifi-page h1 {
+    margin: 0;
+    padding: 0;
+    background: none;
+    text-shadow: none;
+}
+
+/* ================= Top bar ================= */
+
+.wifi-page .wifi-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 0 0 auto;
+    min-height: 44px;
+}
+
+.wifi-page .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    padding: 0 16px 0 10px;
+    border-radius: 20px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.wifi-page .back-button:hover { background: #ebebf0; }
+
+.wifi-page .back-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.wifi-page .wifi-title {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+
+.wifi-page .wifi-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 16px;
+}
+
+.wifi-page .card-label {
+    padding-left: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ---------- Current network ---------- */
+
+.wifi-page .current-card {
+    box-sizing: border-box;
+    padding: 18px;
+    border-radius: 22px;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.wifi-page .current-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    margin-top: auto;
+}
+
+.wifi-page .signal-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #f2f2f7;
+    color: #8e8e93;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.wifi-page .signal-badge.online {
+    background: #e3f5e8;
+    color: #1e7b34;
+}
+
+.wifi-page .signal-badge svg {
+    width: 34px;
+    height: 34px;
+}
+
+.wifi-page .current-name {
+    max-width: 100%;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wifi-page .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 30px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border-radius: 15px;
+    background: #f2f2f7;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: auto;
+    margin-top: 10px
+}
+
+.wifi-page .status-pill.online {
+    background: #e3f5e8;
+    color: #1e7b34;
+}
+
+.wifi-page .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.wifi-page .rescan-button {
+    margin-top: 0;
+    width: 100%;
+    min-height: 48px;
+    border-radius: 24px;
+    background: var(--text);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.wifi-page .rescan-button:hover:not(:disabled) { background: #2c2c2e; }
+.wifi-page .rescan-button:disabled { opacity: 0.6; }
+
+.wifi-page .rescan-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* ---------- Network list ---------- */
+
+.wifi-page .network-panel {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wifi-page .network-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 15px 0 20px 20px;
+    border-radius: 22px;
+    background: var(--card);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none; 
+}
+
+.wifi-page .network-list::-webkit-scrollbar {
+    display: none;
+}
+
+.wifi-page .network-row {
+    position: relative;
+    width: 100%;
+    min-height: 56px;
+    box-sizing: border-box;
+    padding: 0 18px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.wifi-page .network-row:active:not(.is-current) { background: #f2f2f7; }
+
+/* thin divider between rows (drawn as a line, not a border) */
+.wifi-page .network-row + .network-row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 54px;
+    right: 14px;
+    height: 1px;
+    background: var(--line);
+}
+
+.wifi-page .row-signal {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: var(--text);
+}
+
+.wifi-page .row-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 17px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wifi-page .is-current .row-name { font-weight: 700; }
+
+.wifi-page .row-lock {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--muted);
+}
+
+.wifi-page .row-check {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: #1e7b34;
+}
+
+/* signal arcs: faded when weak, solid when lit */
+.wifi-page .arc {
+    opacity: 0.22;
+    transition: opacity 0.3s ease;
+}
+
+.wifi-page .arc.on { opacity: 1; }
+
+/* empty / loading / error */
+.wifi-page .list-message {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 24px;
+    text-align: center;
+}
+
+.wifi-page .list-message-text {
+    font-size: 16px;
+    color: var(--muted);
+}
+
+.wifi-page .list-message-text.error { color: #c4261d; }
+
+.wifi-page .retry-button {
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 22px;
+    background: var(--text);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* spinners */
+.wifi-page .spin {
+    animation: wifi-spin 0.9s linear infinite;
+}
+
+.wifi-page .big-spinner { width: 32px; height: 32px; color: var(--muted); }
+.wifi-page .small-spinner { width: 18px; height: 18px; flex-shrink: 0; }
+
+@keyframes wifi-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ================= Password sheet ================= */
+
+.wifi-page .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: flex-start; /* stays in the top half so an on-screen keyboard does not cover it */
+    justify-content: center;
+    padding-top: 14px;
+    background: rgba(28, 28, 30, 0.35);
+}
+
+.wifi-page .sheet {
+    box-sizing: border-box;
+    width: 480px;
+    padding: 20px;
+    border-radius: 24px;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: sheet-in 0.18s ease-out;
+}
+
+@keyframes sheet-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.wifi-page .sheet-title {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wifi-page .sheet-sub {
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.wifi-page .pw-field {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    border-radius: 14px;
+    background: #f2f2f7;
+}
+
+.wifi-page .pw-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 50px;
+    padding: 0 16px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 18px;
+}
+
+.wifi-page .pw-input::placeholder { color: #aeaeb2; }
+
+.wifi-page .eye-button {
+    width: 48px;
+    height: 48px;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wifi-page .eye-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+.wifi-page .sheet-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.wifi-page .sheet-status.error { color: #c4261d; }
+.wifi-page .sheet-status.success { color: #1e7b34; }
+
+.wifi-page .sheet-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.wifi-page .sheet-cancel,
+.wifi-page .sheet-connect {
+    flex: 1 1 0;
+    min-height: 48px;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.wifi-page .sheet-cancel {
+    background: #f2f2f7;
+    color: var(--text);
+}
+
+.wifi-page .sheet-cancel:hover:not(:disabled) { background: #e5e5ea; }
+
+.wifi-page .sheet-connect {
+    background: var(--brown);
+    color: #ffffff;
+}
+
+.wifi-page .sheet-connect:disabled,
+.wifi-page .sheet-cancel:disabled { opacity: 0.4; }
+
+/* ================= Safety: no borders / shadows from global styles ================= */
+
+.wifi-page div {
+    border-style: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+.wifi-page .current-card .card-label {
+    padding-left: 0;
+}
+.wifi-page .kb-dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 11; /* above .sheet-backdrop (10) */
+}

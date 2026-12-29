@@ -1,0 +1,176 @@
+/* Password screen: 1024 x 600 kiosk, iOS passcode style */
+
+:host {
+    display: block;
+}
+
+.pass-page {
+    --bg: #f2f2f7;
+    --card: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6c6c70;
+    --brown: #3b2416;
+
+    box-sizing: border-box;
+    height: 536px; /* 600px screen minus the 64px app header */
+    padding: 0 20px 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.pass-page .pass-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.pass-page h1 {
+    margin: 0;
+    padding: 0;
+    background: none;
+    text-shadow: none;
+}
+
+.pass-page .lock-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #f3ebe3;
+    color: #7a5232;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pass-page .lock-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.pass-page .pass-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    padding-bottom: 10px;
+}
+
+.pass-page .pass-sub {
+    min-height: 20px; /* keeps the layout still when an error appears */
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.pass-page .pass-sub.error {
+    color: #c4261d;
+}
+
+/* ---------- Dots ---------- */
+
+.pass-page .dots {
+    display: flex;
+    gap: 18px;
+    margin: 6px 0 14px;
+}
+
+.pass-page .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #d1d1d6;
+    transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.pass-page .dot.filled {
+    background: var(--text);
+    transform: scale(1.08);
+}
+
+.pass-page .dots.error .dot.filled {
+    background: #c4261d;
+}
+
+.pass-page .dots.shake {
+    animation: pass-shake 0.4s ease;
+}
+
+@keyframes pass-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-7px); }
+    80% { transform: translateX(7px); }
+}
+
+/* ---------- Keypad ---------- */
+
+.pass-page .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    gap: 12px 18px;
+}
+
+.pass-page .key {
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 30px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.pass-page .key:active:not(:disabled) {
+    background: #d1d1d6;
+    transform: scale(0.95);
+}
+
+.pass-page .key:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* Cancel and Delete: no circle, like the iOS passcode screen */
+.pass-page .key-text,
+.pass-page .key-icon {
+    background: transparent;
+    color: var(--muted);
+}
+
+.pass-page .key-text {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.pass-page .key-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.pass-page .key-text:active:not(:disabled),
+.pass-page .key-icon:active:not(:disabled) {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Safety: no borders / shadows from global styles ---------- */
+
+.pass-page div {
+    border-style: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}

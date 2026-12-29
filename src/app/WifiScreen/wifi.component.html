@@ -1,0 +1,175 @@
+<div class="wifi-page">
+
+    <div class="wifi-body">
+        <div class="current-card">
+            <span class="card-label">Current network</span>
+
+            <div class="current-main">
+                <div class="signal-badge" [class.online]="current()?.connected">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path class="arc" [class.on]="(current()?.bars ?? 0) >= 3" d="M2 8.5C7.5 3.5 16.5 3.5 22 8.5"
+                            stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                        <path class="arc" [class.on]="(current()?.bars ?? 0) >= 2" d="M5.5 12C9 8.8 15 8.8 18.5 12"
+                            stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                        <path class="arc" [class.on]="(current()?.bars ?? 0) >= 1" d="M9 15.5C10.7 14 13.3 14 15 15.5"
+                            stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                        <circle class="arc" [class.on]="(current()?.bars ?? 0) >= 1" cx="12" cy="19" r="1.5"
+                            fill="currentColor" />
+                        @if (!current()?.connected) {
+                        <path d="M4 3.5L20 20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        }
+                    </svg>
+                </div>
+
+                <div class="current-name">{{ current()?.connected ? current()?.ssid : 'Not connected' }}</div>
+            </div>
+
+            <div class="status-pill" [class.online]="current()?.connected">
+                <span class="status-dot"></span>
+                {{ current()?.connected ? 'Connected' : 'Offline' }}
+            </div>
+
+            <button class="rescan-button" type="button" [disabled]="scanning()" (click)="refresh()">
+                <svg class="rescan-icon" [class.spin]="scanning()" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M20 12a8 8 0 1 1-2.3-5.7" />
+                    <path d="M20 4v4h-4" />
+                </svg>
+                <span>{{ scanning() ? 'Scanning...' : 'Rescan networks' }}</span>
+            </button>
+        </div>
+
+        <div class="network-panel">
+            <div class="network-list">
+                <span class="card-label">Available networks</span>
+                @if (scanError()) {
+                <div class="list-message">
+                    <div class="list-message-text error">{{ scanError() }}</div>
+                    <button class="retry-button" type="button" (click)="refresh()">Try again</button>
+                </div>
+                } @else if (scanning() && networks().length === 0) {
+                <div class="list-message">
+                    <svg class="spin big-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                        <path d="M20 12a8 8 0 1 1-2.3-5.7" />
+                    </svg>
+                    <div class="list-message-text">Looking for networks...</div>
+                </div>
+                } @else if (networks().length === 0) {
+                <div class="list-message">
+                    <div class="list-message-text">No networks found</div>
+                </div>
+                } @else {
+                @for (net of networks(); track net.ssid) {
+                <button class="network-row" type="button" [class.is-current]="net.current" (click)="openNetwork(net)">
+                    <svg class="row-signal" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path class="arc" [class.on]="net.bars >= 3" d="M2 8.5C7.5 3.5 16.5 3.5 22 8.5"
+                            stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                        <path class="arc" [class.on]="net.bars >= 2" d="M5.5 12C9 8.8 15 8.8 18.5 12"
+                            stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                        <path class="arc" [class.on]="net.bars >= 1" d="M9 15.5C10.7 14 13.3 14 15 15.5"
+                            stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                        <circle class="arc on" cx="12" cy="19" r="1.5" fill="currentColor" />
+                    </svg>
+
+                    <span class="row-name">{{ net.ssid }}</span>
+
+                    @if (net.current) {
+                    <svg class="row-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                    } @else if (net.secured) {
+                    <svg class="row-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-label="Secured">
+                        <rect x="5" y="11" width="14" height="9" rx="2" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                    </svg>
+                    }
+                </button>
+                }
+                }
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PASSWORD SHEET -->
+    @if (selected(); as net) {
+    <div class="sheet-backdrop" (click)="closeSheet()">
+        <div class="sheet" (click)="$event.stopPropagation()">
+
+            <div class="sheet-head">
+                <div class="sheet-title">Join "{{ net.ssid }}"</div>
+                <div class="sheet-sub">
+                    {{
+                    net.secured === true ? 'Enter the network password.' :
+                    net.secured === false ? 'This is an open network.' :
+                    'Enter the password, or leave it empty for an open network.'
+                    }}
+                </div>
+            </div>
+
+            @if (net.secured !== false) {
+            <div class="pw-field">
+                <input #pwInput class="pw-input" inputmode="none" [type]="showPassword() ? 'text' : 'password'" placeholder="Password"
+                    autocomplete="off" autocapitalize="off" spellcheck="false" [value]="password()"
+                    [disabled]="phase() === 'connecting'" (input)="onPasswordInput($event)"
+                    (keydown.enter)="connect()" />
+                <button class="eye-button" type="button" [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                    (click)="showPassword.set(!showPassword())">
+                    @if (showPassword()) {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 3l18 18" />
+                        <path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.5 4.2 9.5 6-.4.8-1.3 2-2.5 3.1M6.6 7.7C4.6 9 3.3 10.9 2.5 12c1 1.8 4.5 6 9.5 6 1.4 0 2.7-.3 3.8-.8" />
+                    </svg>
+                    } @else {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2.5 12C3.5 10.2 7 6 12 6s8.5 4.2 9.5 6c-1 1.8-4.5 6-9.5 6s-8.5-4.2-9.5-6z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    }
+                </button>
+            </div>
+            }
+
+            @if (phase() !== 'idle') {
+            <div class="sheet-status" [class.error]="phase() === 'error'" [class.success]="phase() === 'success'">
+                @if (phase() === 'connecting') {
+                <svg class="spin small-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M20 12a8 8 0 1 1-2.3-5.7" />
+                </svg>
+                <span>Connecting...</span>
+                } @else {
+                <span>{{ message() }}</span>
+                }
+            </div>
+            }
+
+            <div class="sheet-actions">
+                <button class="sheet-cancel" type="button" [disabled]="phase() === 'connecting'" (click)="closeSheet()">
+                    Cancel
+                </button>
+                <button class="sheet-connect" type="button"
+                    [disabled]="phase() === 'connecting' || phase() === 'success' || (net.secured === true && !password())"
+                    (click)="connect()">
+                    Connect
+                </button>
+            </div>
+
+        </div>
+    </div>
+    @if (net.secured !== false) {
+    <app-keyboard class="kb-dock" actionLabel="Connect"
+        [disabled]="phase() === 'connecting'"
+        [actionDisabled]="phase() === 'connecting' || phase() === 'success' || (net.secured === true && !password())"
+        (typed)="onKey($event)" (erased)="onBackspace()" (submitted)="connect()" />
+    }
+    }
+
+</div>

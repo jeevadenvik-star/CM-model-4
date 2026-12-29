@@ -1,0 +1,126 @@
+:host {
+    display: block;
+}
+
+.kb {
+    --tray: #e3e3e8;
+    --key: var(--card, #ffffff);
+    --special: #cfcfd5;
+    --text: var(--text, #1c1c1e);
+    --brown: var(--brown, #3b2416);
+
+    box-sizing: border-box;
+    height: 264px;
+    padding: 8px 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--tray);
+    border-radius: 22px 22px 0 0;
+    font-family: -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.kb.is-disabled { opacity: 0.6; }
+
+.row {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    gap: 6px;
+}
+
+.row.inset { padding: 0 5%; }
+
+.row-mid {
+    flex: 1 1 auto;
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* ---------- keys ---------- */
+
+.key {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    border-radius: 9px;
+    background: var(--key);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    outline: none;
+}
+
+.key svg { width: 26px; height: 26px; }
+
+.key.special {
+    background: var(--special);
+}
+
+.key.wide { flex: 0 0 64px; }
+.key.bottom { flex: 0 0 96px; }
+.key.text { font-size: 17px; font-weight: 500; }
+
+.key.special:active,
+.key.special.active { background: var(--key); }
+
+.key.letter.pressed { background: #f7f7fa; }
+
+.key.space {
+    flex: 1 1 auto;
+    font-size: 16px;
+    color: var(--muted, #6c6c70);
+}
+
+.key.space.pressed-space { background: #f2f2f7; }
+
+.key.action {
+    flex: 0 0 150px;
+    background: var(--brown);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.key.action:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.key.action:active:not(:disabled) { background: #2a190f; }
+
+/* ---------- iOS key preview bubble ---------- */
+
+.key.letter.pressed::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 2px);
+    transform: translateX(-50%);
+    width: 150%;
+    height: 100%;
+    border-radius: 10px;
+    background: var(--key);
+    color: var(--text);
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    z-index: 5;
+    pointer-events: none;
+}
